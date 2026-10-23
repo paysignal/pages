@@ -1,0 +1,23 @@
+---
+title: PaySignal Docs
+# Starlight appends the site title to every page's, which would read "PaySignal Docs | PaySignal Docs" here.
+head:
+    - tag: title
+      content: PaySignal Docs
+description: Guides and reference for PaySignal, the payment layer that turns a provider's webhooks into neutral signals for your handlers.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+PaySignal is a payment layer for apps. The provider calls your app's webhook, PaySignal verifies it and turns it into
+one of seven neutral signals, and your handlers take it from there. It also makes the provider calls an app needs.
+
+These docs are a first outline: each page below says what its part is, and the guides come later.
+
+<CardGrid>
+    <LinkCard title="Introduction" description="What PaySignal does, and what it leaves to your app." href="/pages/docs/start/introduction/" />
+    <LinkCard title="Signals" description="The seven signals your handlers receive." href="/pages/docs/signals/overview/" />
+    <LinkCard title=".NET SDK" description="Verify webhooks, handle signals and make the provider calls from ASP.NET Core." href="/pages/docs/dotnet/overview/" />
+    <LinkCard title="UI components" description="Checkout and customer portal buttons for the web." href="/pages/docs/ui/overview/" />
+    <LinkCard title="API" description="The OpenAPI description of the routes PaySignal and your app share." href="/pages/docs/api/overview/" />
+</CardGrid>
