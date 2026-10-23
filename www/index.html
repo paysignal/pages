@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        // The docs' theme choice (docs-site/src/theme.ts), set before the page paints: the cs-theme cookie, then
+        // localStorage, and dark when neither holds one
+        try
+        {
+            const stored = document.cookie.split('; ').find(c => c.startsWith('cs-theme='))?.split('=')[1] ?? localStorage.getItem('cs-theme');
+            if (stored === 'light') document.documentElement.dataset.theme = 'light';
+        }
+        catch
+        {
+            // Storage is blocked: the page stays dark
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaySignal — Payments as Signals</title>
+    <meta name="description" content="PaySignal verifies your payment provider's webhooks, turns them into seven neutral signals for your handlers, and makes the provider calls an app needs." />
+    <link rel="canonical" href="https://paysignal.github.io/pages/" />
+    <meta property="og:title" content="PaySignal — Payments as Signals" />
+    <meta property="og:description" content="PaySignal verifies your payment provider's webhooks, turns them into seven neutral signals for your handlers, and makes the provider calls an app needs." />
+    <meta property="og:url" content="https://paysignal.github.io/pages/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/relayout.css" />
+    <link rel="stylesheet" href="assets/css/pages-base.css" />
+    <link rel="stylesheet" href="assets/css/brand.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner rl-row rl-nowrap rl-justify-between">
+            <a href="./" class="nav-logo">
+                <img src="assets/images/paysignal-mark.svg" alt="" class="nav-logo-mark" />
+                <span class="nav-logo-word" translate="no">PaySignal</span>
+            </a>
+            <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="rl-column">
+        <section class="section section-hero">
+            <div class="hero-glow"></div>
+            <div class="container rl-column rl-gap-2xl">
+                <div class="rl-column rl-align-center rl-text-center rl-gap-l">
+                    <div class="rl-row rl-gap-s rl-justify-center">
+                        <span class="badge">Pre-release</span>
+                    </div>
+                    <h1 class="section-title section-title--hero">
+                        <span class="hero-title">Payments as Signals</span><br>
+                        <span class="hero-subtitle">for your app's handlers</span>
+                    </h1>
+                    <p class="section-body">Verify the provider's webhook and handle one of seven neutral signals.<br />PaySignal makes the calls back to the provider too.</p>
+                    <div class="rl-row rl-gap-m rl-justify-center">
+                        <a href="docs/" class="btn btn-brand btn-lg">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="rl-column rl-gap-xl rl-align-center rl-text-center">
+                    <p class="hero-note">An ASP.NET Core package for the backend,<br />and framework-agnostic web components for the checkout UI.</p>
+                    <div class="sdk-strip">
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M278.7 64.7C296 68.4 307 85.4 303.3 102.7L284.2 192L410.7 192L432.7 89.3C436.4 72 453.4 61 470.7 64.7C488 68.4 499 85.4 495.3 102.7L476.2 192L544 192C561.7 192 576 206.3 576 224C576 241.7 561.7 256 544 256L462.4 256L435 384L502.8 384C520.5 384 534.8 398.3 534.8 416C534.8 433.7 520.5 448 502.8 448L421.2 448L399.2 550.7C395.5 568 378.5 579 361.2 575.3C343.9 571.6 332.9 554.6 336.6 537.3L355.7 448L229.2 448L207.2 550.7C203.5 568 186.5 579 169.2 575.3C151.9 571.6 140.9 554.6 144.6 537.3L163.8 448L96 448C78.3 448 64 433.7 64 416C64 398.3 78.3 384 96 384L177.6 384L205 256L137.2 256C119.5 256 105.2 241.7 105.2 224C105.2 206.3 119.5 192 137.2 192L218.8 192L240.8 89.3C244.4 72 261.4 61 278.7 64.7zM270.4 256L243 384L369.5 384L396.9 256L270.4 256z"/></svg>
+                            <span class="sdk-item-name">ASP.NET Core</span>
+                            <span class="sdk-item-links">PaySignal</span>
+                        </div>
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M392.8 65.2C375.8 60.3 358.1 70.2 353.2 87.2L225.2 535.2C220.3 552.2 230.2 569.9 247.2 574.8C264.2 579.7 281.9 569.8 286.8 552.8L414.8 104.8C419.7 87.8 409.8 70.1 392.8 65.2zM457.4 201.3C444.9 213.8 444.9 234.1 457.4 246.6L530.8 320L457.4 393.4C444.9 405.9 444.9 426.2 457.4 438.7C469.9 451.2 490.2 451.2 502.7 438.7L598.7 342.7C611.2 330.2 611.2 309.9 598.7 297.4L502.7 201.4C490.2 188.9 469.9 188.9 457.4 201.4zM182.7 201.3C170.2 188.8 149.9 188.8 137.4 201.3L41.4 297.3C28.9 309.8 28.9 330.1 41.4 342.6L137.4 438.6C149.9 451.1 170.2 451.1 182.7 438.6C195.2 426.1 195.2 405.8 182.7 393.3L109.3 320L182.6 246.6C195.1 234.1 195.1 213.8 182.6 201.3z"/></svg>
+                            <span class="sdk-item-name">Web components</span>
+                            <span class="sdk-item-links">@paysignal/ui</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rl-column rl-gap-l rl-align-center rl-text-center">
+                    <div class="rl-text-m hero-note">Demo: a webhook comes in, and the signal for your handler comes out</div>
+                </div>
+
+                <!-- The demo's place: a window like the other product sites' demos, until the demo is built -->
+                <div class="demo-window">
+                    <div class="code-titlebar rl-row rl-nowrap rl-gap-m">
+                        <span class="rl-row rl-nowrap rl-gap-m" aria-hidden="true">
+                            <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+                        </span>
+                        <span class="code-filename rl-width-fill">demo</span>
+                        <span class="badge">Coming soon</span>
+                    </div>
+                    <div class="demo-window-body rl-column rl-align-center rl-justify-center rl-gap-s rl-padding-xl">
+                        <p class="demo-placeholder">A live demo of a webhook becoming a signal is on its way.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-sunken">
+            <div class="container rl-column rl-gap-2xl">
+                <p class="section-label rl-text-center">Highlights</p>
+                <div class="rl-grid rl-grid-fit-2xl rl-gap-l">
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </div>
+                        <p class="doc-card-title">Webhooks, verified</p>
+                        <p class="doc-card-body">PaySignal verifies each webhook with your webhook secret, then turns it into a signal for your handlers.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <p class="doc-card-title">Seven neutral signals</p>
+                        <p class="doc-card-body"><code>Purchased</code>, <code>Renewed</code>, <code>RenewalChanged</code>, <code>Ended</code>, <code>Refunded</code>, <code>ChargedBack</code> and <code>ChargebackReversed</code>. Your handlers know the signals, not the provider's event names.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <p class="doc-card-title">The provider calls, included</p>
+                        <p class="doc-card-body">Create a checkout, open the customer portal, look up a purchase and cancel a subscription, through one injected service, <code>IPaySignal</code>.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <p class="doc-card-title">Stores nothing by default</p>
+                        <p class="doc-card-body">No subscription state and no record of what was delivered: your app records what it wants. The one exception is the delivery log, which you opt into.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <p class="doc-card-title">An admin area</p>
+                        <p class="doc-card-body">An opt-in page for your staff with a log of every delivery, a check of the provider's webhook setup and a way to send a test event. Your own access rule gates it.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <p class="doc-card-title">Web components</p>
+                        <p class="doc-card-body"><code>&lt;paysignal-checkout&gt;</code> and <code>&lt;paysignal-manage&gt;</code> start a checkout and open the customer portal through your app's own endpoints. They work in any framework or none, and take the look of your page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <!-- The product sites' footer (product-footer in the portal): no .container, so the columns line up under
+             the header's logo, inside the same gutter -->
+        <div class="footer-columns">
+            <div class="rl-grid rl-grid-fit-m rl-gap-xl">
+                <div class="rl-column rl-gap-s">
+                    <a href="./" class="footer-logo">
+                        <img src="assets/images/paysignal-mark.svg" alt="" class="footer-logo-mark" />
+                        <span class="footer-logo-word" translate="no">PaySignal</span>
+                    </a>
+                    <p class="footer-tagline">Payments as Signals<br />for your app's handlers</p>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Packages</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="docs/dotnet/overview/">ASP.NET Core</a>
+                        <a href="docs/ui/overview/">Web components</a>
+                    </div>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Documentation</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="docs/start/introduction/">Introduction</a>
+                        <a href="docs/signals/overview/">Signals</a>
+                        <a href="docs/api/overview/">API</a>
+                    </div>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Company</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="https://my.codesense.dev/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+                        <a href="https://my.codesense.dev/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-baseline">
+            <p class="footer-copy">© 2026 Codesense LLC</p>
+        </div>
+    </footer>
+</body>
+</html>
