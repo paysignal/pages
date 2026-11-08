@@ -14,7 +14,7 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 | `npm run build` | Builds the static site into `dist/`, with the search index and a sitemap |
 | `npm run preview` | Serves `dist/` at http://localhost:4321/pages/docs/, as it would be deployed |
 
-**On paysignal.local.** The Caddyfile in `_local` serves `dist/` at http://paysignal.local/pages/docs, beside the home page (see the README one folder up). Run `npm run build`, then reload; there is no server to restart.
+**On paysignal.local.** The Caddyfile in `_local` serves `dist/` at http://paysignal.local/pages/docs, beside the home page. Run `npm run build`, then reload; there is no server to restart.
 
 **Search works only after a build.** The index is built with the site, so use `npm run build`, then reload paysignal.local or run `npm run preview`, and press Ctrl+K or click Search.
 
