@@ -10,11 +10,11 @@ sidebar:
 
 A buyer can open a Paddle checkout in the browser with the checkout page's client token, for any price and with any
 custom data. So `CreateCheckoutAsync` stamps a `signature` into the transaction's `custom_data`: an HMAC, keyed with
-`CheckoutSigningKey`, over the price, the subject, the plan and every app data key and value. `subject`, `plan` and
+`CheckoutSigningKey`, over the price, the subject, the item and every app data key and value. `subject`, `item` and
 `signature` are reserved app data keys.
 
 A completed transaction raises `Purchased` only when its origin is a checkout's (`web` or `api`) and the signature
-verifies for a price it bought. The subject, plan and app data are then the ones your app sent, and `PriceIds` says
+verifies for a price it bought. The subject, item and app data are then the ones your app sent, and `PriceIds` says
 what was paid for. `GetPurchaseAsync` takes the same check.
 
 Anything else raises nothing, and the log says why: a checkout opened in the browser, one changed after it was signed,

@@ -1,28 +1,13 @@
 ---
-title: Checkout element
-description: "How the paysignal-checkout element works in button mode and as the hosted Paddle checkout page, with its attributes and Content-Security-Policy."
+title: Checkout page
+description: "The paysignal-checkout element is the hosted Paddle checkout page: its attributes, the return URL and the Content-Security-Policy the page needs."
 sidebar:
-    label: Checkout
-    order: 2
+    label: Checkout page
+    order: 3
 ---
 
-## Button mode
-
-Button mode is on when `plan` is set:
-
-```html
-<paysignal-checkout plan="pro" endpoint="/api/checkout" label="Go Pro"
-                    checkout-url="https://checkout.example.com/" product="myapp"></paysignal-checkout>
-```
-
-On click it POSTs `{ "plan": "pro" }` (plus any fields in the `body` property) to `endpoint`, as `application/json`, and
-expects `{ "transactionId": "…", "checkoutUrl": "…" }`, where `checkoutUrl` may be `null`. That is what the backend's
-create-checkout returns, so the endpoint can answer with it as it is. It then goes to `checkout-url` with `?txn_id=`
-(and `&product=`), or, with no `checkout-url`, to the returned `checkoutUrl`.
-
-## Page mode
-
-Page mode is on when `client-token` is set and there is no `plan`. This is the checkout page, for Paddle:
+The checkout page is where the buyer pays, after [the buy button](/pages/docs/ui/buy/). It is a static page of yours with
+one `<paysignal-checkout>`, for Paddle:
 
 ```html
 <paysignal-checkout client-token="live_…"
@@ -44,15 +29,17 @@ The token's prefix says the environment: Paddle starts sandbox tokens with `test
 open a checkout Paddle.js would refuse, and so does a token with neither prefix, such as a placeholder left in at
 deploy. The `paysignal-error` event says which.
 
-With neither `plan` nor `client-token` the element renders nothing, so a framework that sets `plan` after the first
-render gets its button and nothing else.
+Until `client-token` is set the element renders nothing, so a framework that sets it after the first render gets the page
+and nothing else.
 
 ## Attributes
 
-| Attribute | Mode | |
-|---|---|---|
-| `endpoint`, `plan`, `label`, `checkout-url`, `product` | button | `label` defaults to `Buy` |
-| `client-token`, `sandbox`, `return-url`, `complete-message` | page | `sandbox`, optional, is `true` or `false` |
+| Attribute | |
+|---|---|
+| `client-token` | Paddle's client-side token for the environment |
+| `return-url` | Your page the buyer lands on after paying |
+| `sandbox` | Optional, `true` or `false`: whether the page expects a sandbox token |
+| `complete-message` | What the page says when the payment completed and there is nowhere to send the buyer. `Payment complete.` by default |
 
 ## The checkout page's Content-Security-Policy
 

@@ -18,16 +18,16 @@ var session = await paySignal.CreateCheckoutAsync(
     new CheckoutRequest(priceId, userId, "pro"), cancellationToken: ct);
 ```
 
-`CheckoutSession` serialises to `{ "transactionId": …, "checkoutUrl": … }`, the shape `<paysignal-checkout>` reads,
+`CheckoutSession` serialises to `{ "transactionId": …, "checkoutUrl": … }`, the shape `<paysignal-buy>` reads,
 whatever naming policy your JSON options set, so your checkout route can answer with it as it is:
 
 ```csharp
-// CheckoutBody is your own record for what the element posts: record CheckoutBody(string Plan).
+// CheckoutBody is your own record for what the element posts: record CheckoutBody(string Item).
 app.MapPost("/api/checkout", async (CheckoutBody body, ClaimsPrincipal user, IPaySignal paySignal, CancellationToken ct) =>
 {
     // The price comes from your own catalogue, never from the request: the browser controls the body.
-    var priceId = Catalogue.PriceFor(body.Plan);
-    var session = await paySignal.CreateCheckoutAsync(new CheckoutRequest(priceId, UserId(user), body.Plan), cancellationToken: ct);
+    var priceId = Catalogue.PriceFor(body.Item);
+    var session = await paySignal.CreateCheckoutAsync(new CheckoutRequest(priceId, UserId(user), body.Item), cancellationToken: ct);
     return Results.Ok(session);
 }).RequireAuthorization();
 ```
@@ -63,7 +63,7 @@ var portalUrl = await paySignal.CreatePortalSessionAsync(
 subscription, it is that subscription's page in Paddle's customer portal, so a buyer with several lands on the one the
 app showed them, with its cancel and payment method links there. For none or several, or when Paddle's reply has no
 page for the subscription, it is the portal's overview of everything the buyer has. The URL is signed in for the buyer
-and short-lived, so send them to it at once rather than keeping it. `<paysignal-manage>` reads it as
+and short-lived, so send them to it at once rather than keeping it. `<paysignal-portal>` reads it as
 `{ "portalUrl": … }`.
 
 The portal's route reads no body, so ASP.NET Core doesn't check its content type. Check it yourself, so it takes only

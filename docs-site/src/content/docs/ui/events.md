@@ -1,14 +1,14 @@
 ---
 title: Events, properties and styling
-description: "The events the PaySignal checkout and manage elements fire, the body and fetcher properties, the CSS classes to style, and the https limit."
+description: "The events the PaySignal buy, checkout and portal elements fire, the body and fetcher properties, the CSS classes to style, and the https limit."
 sidebar:
     label: Events and styling
-    order: 4
+    order: 5
 ---
 
 ## Properties
 
-`<paysignal-checkout>` and `<paysignal-manage>` take two properties:
+`<paysignal-buy>` and `<paysignal-portal>` take two properties:
 
 - `body`: extra fields to send to the endpoint.
 - `fetcher`: a `fetch` replacement, such as AuthStack's `authenticatedFetch`. Requests use same-origin credentials, so
@@ -18,12 +18,12 @@ A request gives up after 20 seconds, and fails like any other, so a hung endpoin
 
 ## Events
 
-Both elements bubble these from themselves.
+The elements bubble these from themselves.
 
 | Event | When | `detail` |
 |---|---|---|
-| `paysignal-navigate` (checkout) | before it navigates; cancel to handle navigation yourself | `{ url, replace }` |
-| `paysignal-dismissed` (checkout, page mode) | the buyer closed the overlay without paying; cancel to stop it going back | none |
+| `paysignal-navigate` (buy, checkout) | before it navigates; cancel to handle navigation yourself | `{ url, replace }` |
+| `paysignal-dismissed` (checkout) | the buyer closed the overlay without paying; cancel to stop it going back | none |
 | `paysignal-error` | a step failed | `{ message, error }` |
 
 Errors are shown in a paragraph with `role="alert"`. Neither the endpoint's reply nor a provider's error text is
@@ -45,8 +45,9 @@ A request that never reached the endpoint, or got no answer within 20 seconds, h
 ## Styling
 
 The elements render into light DOM and ship no CSS. Style these classes from your own stylesheet:
-`paysignal-checkout__button`, `paysignal-checkout__status`, `paysignal-checkout__error`, `paysignal-manage__button` and
-`paysignal-manage__error`. The checkout page's "Reopen checkout" button is a `paysignal-checkout__button` too.
+`paysignal-buy__button`, `paysignal-buy__error`, `paysignal-portal__button`, `paysignal-portal__error`,
+`paysignal-checkout__button` and `paysignal-checkout__status`, `paysignal-checkout__error` on the checkout page. Its
+"Reopen checkout" button is a `paysignal-checkout__button`.
 
 ## Navigation is limited to https
 
