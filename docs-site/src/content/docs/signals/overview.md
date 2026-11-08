@@ -19,7 +19,7 @@ ever see these:
 | `ChargedBack` | A payment was charged back |
 | `ChargebackReversed` | A chargeback was reversed |
 
-Only `Purchased` carries the subject and plan your app sent with the checkout, and `PriceIds`, what the payment bought.
+Only `Purchased` carries the subject and item your app sent with the checkout, and `PriceIds`, what the payment bought.
 The others identify the payment by `Refs` (the transaction, subscription and customer ids), and your app looks up its
 own records.
 

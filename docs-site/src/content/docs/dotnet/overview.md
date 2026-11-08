@@ -37,7 +37,7 @@ public sealed class GrantAccess : IPaymentHandler<Purchased>
 {
     public Task HandleAsync(Purchased signal, CancellationToken cancellationToken)
     {
-        // signal.Subject, signal.Plan and signal.AppData are the values your server sent with the checkout.
+        // signal.Subject, signal.Item and signal.AppData are the values your server sent with the checkout.
         // signal.PriceIds are the prices it paid for; signal.Refs the provider's transaction,
         // subscription and customer ids.
         return Task.CompletedTask;

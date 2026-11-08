@@ -10,7 +10,7 @@ An opt-in page for your app's staff at `{prefix}/admin`, mapped by the same `Map
 Deliveries (the log), Reconciliation (the provider's account against the log), Setup (the provider's webhook settings,
 live), and Send test event (a live simulated delivery). Each is described on [the admin pages](/pages/docs/dotnet/admin-pages/).
 The page is embedded in the package: your app writes no UI, and opens it in a new tab from a link in its own admin,
-such as [`<paysignal-admin-open>`](/pages/docs/ui/manage/).
+such as [`<paysignal-admin>`](/pages/docs/ui/portal/).
 
 ```csharp
 builder.Services
@@ -53,7 +53,7 @@ policy lets other origins send credentialed requests with any header.
 The page follows your app's path base: under `UsePathBase("/myapp")` it is at `/myapp/paysignal/admin`, and its "Go to
 the app" link goes to `/myapp/`. The paths you give it are used as they are, so they include the path base:
 `TokenFrom("/myapp/authstack/refresh")`, `LinkTo("license", "/myapp/admin/licenses/{id}")`. So does a launcher on your
-app's own pages, such as `@paysignal/ui`'s `<paysignal-admin-open>`, which can't see the path base: set its `href` to
+app's own pages, such as `@paysignal/ui`'s `<paysignal-admin>`, which can't see the path base: set its `href` to
 `/myapp/paysignal/admin`.
 
 ## The delivery log
