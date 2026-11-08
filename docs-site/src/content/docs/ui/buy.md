@@ -11,7 +11,7 @@ sidebar:
                checkout-url="https://checkout.example.com/" product="myapp"></paysignal-buy>
 ```
 
-`item` is your app's name for what is being bought: a product, a service or a subscription. PaySignal never reads it.
+`item` is your app's name for what is being bought: a product, a service or a subscription. PaySignal never interprets it.
 On click the element POSTs `{ "item": "pro" }` (plus any fields in the `body` property) to `endpoint`, as
 `application/json`, and expects `{ "transactionId": "…", "checkoutUrl": "…" }`, where `checkoutUrl` may be `null`. That
 is what the backend's create-checkout returns, so the endpoint can answer with it as it is. The element then goes to
