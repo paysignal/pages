@@ -15,6 +15,8 @@ records what it wants. The one opt-in exception is the delivery log behind the a
 
 Paddle is the provider PaySignal works with.
 
-:::note
-This page is a placeholder. The guides, from a first webhook to the admin area, come later.
-:::
+## Where to go next
+
+- [Signals](/pages/docs/signals/overview/): what your handlers receive, and when each signal is raised.
+- [ASP.NET Core](/pages/docs/dotnet/overview/): register the provider and your handlers, and make the provider calls.
+- [UI components](/pages/docs/ui/overview/): the checkout and customer portal buttons for the web.

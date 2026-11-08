@@ -12,12 +12,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 PaySignal is a payment layer for apps. The provider calls your app's webhook, PaySignal verifies it and turns it into
 one of seven neutral signals, and your handlers take it from there. It also makes the provider calls an app needs.
 
-These docs are a first outline: each page below says what its part is, and the guides come later.
-
 <CardGrid>
     <LinkCard title="Introduction" description="What PaySignal does, and what it leaves to your app." href="/pages/docs/start/introduction/" />
     <LinkCard title="Signals" description="The seven signals your handlers receive." href="/pages/docs/signals/overview/" />
-    <LinkCard title=".NET SDK" description="Verify webhooks, handle signals and make the provider calls from ASP.NET Core." href="/pages/docs/dotnet/overview/" />
+    <LinkCard title="ASP.NET Core" description="Verify webhooks, handle signals and make the provider calls from ASP.NET Core." href="/pages/docs/dotnet/overview/" />
     <LinkCard title="UI components" description="Checkout and customer portal buttons for the web." href="/pages/docs/ui/overview/" />
     <LinkCard title="API" description="The OpenAPI description of the routes PaySignal and your app share." href="/pages/docs/api/overview/" />
 </CardGrid>

@@ -22,8 +22,7 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 
 The pages are markdown in `src/content/docs`, one folder for each part of PaySignal: `start`, `signals`, `dotnet`, `ui` and `api`. A folder is a group in the sidebar, so a new markdown file in one joins it, ordered by its `sidebar.order` or else by its name. A new folder needs a group in `astro.config.mjs`. `index.mdx` is the docs' landing page, reached from the "Docs" label in the header. Links between pages include the base: `/pages/docs/signals/overview/`.
 
-Each page has a `description` of 120 to 160 characters, and a title short enough to stay under 60 with the site's name added. The pages are placeholders for now: each says what its part is, and the guides come later.
-
+Each page has a `description` of 120 to 160 characters, and a title short enough to stay under 60 with the site's name added.
 ## Other files
 
 The look is the other product docs' (lpdf.io, authstack.id), copied from authstack's `docs-site`, with PaySignal's mark and tones:
