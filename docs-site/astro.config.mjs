@@ -36,7 +36,7 @@ export default defineConfig({
             sidebar: [
                 { label: 'Getting Started', items: [{ autogenerate: { directory: 'start' } }] },
                 { label: 'Signals', items: [{ autogenerate: { directory: 'signals' } }] },
-                { label: '.NET SDK', items: [{ autogenerate: { directory: 'dotnet' } }] },
+                { label: 'ASP.NET Core', items: [{ autogenerate: { directory: 'dotnet' } }] },
                 { label: 'UI components', items: [{ autogenerate: { directory: 'ui' } }] },
                 { label: 'API', items: [{ autogenerate: { directory: 'api' } }] },
             ],
