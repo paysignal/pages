@@ -26,7 +26,7 @@ The elements bubble these from themselves.
 | `paysignal-dismissed` (checkout) | the buyer closed the overlay without paying; cancel to stop it going back | none |
 | `paysignal-error` | a step failed | `{ message, error }` |
 
-Errors are shown in a paragraph with `role="alert"`. Neither the endpoint's reply nor a provider's error text is
+The buy and portal buttons show an error in a paragraph with `role="alert"`; the checkout page shows it in its status paragraph, `role="status"`. Neither the endpoint's reply nor a provider's error text is
 rendered.
 
 `error` is a `PaySignalUiError`. When your endpoint answered with an error, its `status` is that answer's HTTP status.
@@ -46,8 +46,7 @@ A request that never reached the endpoint, or got no answer within 20 seconds, h
 
 The elements render into light DOM and ship no CSS. Style these classes from your own stylesheet:
 `paysignal-buy__button`, `paysignal-buy__error`, `paysignal-portal__button`, `paysignal-portal__error`,
-`paysignal-checkout__button` and `paysignal-checkout__status`, `paysignal-checkout__error` on the checkout page. Its
-"Reopen checkout" button is a `paysignal-checkout__button`.
+`paysignal-checkout__status` and `paysignal-checkout__button` on the checkout page, where the button is "Reopen checkout".
 
 ## Navigation is limited to https
 
