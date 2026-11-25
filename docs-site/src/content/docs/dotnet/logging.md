@@ -3,7 +3,7 @@ title: Logging
 description: "The ILogger lines PaySignal writes for every webhook delivery, with their levels and causes, so a run can be read from the log alone."
 sidebar:
     label: Logging
-    order: 7
+    order: 8
 ---
 
 PaySignal logs through `ILogger`, and every webhook delivery leaves at least one line, so a run can be read from the log
@@ -25,7 +25,10 @@ alone. It logs ids and codes: never the body, a signature, an email or an amount
 | Warning | `A handler linked more than 10 records to one delivery; license L-… is left out of the delivery log.` | A handler called `IWebhookDelivery.Link` past the cap. |
 | Warning | `Skipped a delivery log item in myapp-paysignal-log that holds no entry this version can read (all#2026-11, 2026-11-06T…#…).` | The DynamoDB store read an item it cannot read an entry from, such as one a newer version wrote before a rollback. The admin page leaves it out and shows the rest. |
 
-`evt_…` is Paddle's event id, the one in its notification log, so a line here matches a delivery there.
+`evt_…` is the provider's event id, the one in Paddle's notification log or
+among Stripe's events in its Dashboard, so a line here matches a delivery
+there. With Stripe, `txn=` is the Checkout Session (`cs_…`) or the invoice
+(`in_…`).
 
 A provider that verifies an event but has nothing to raise returns `WebhookOutcome.Ignored(reason)`, and the reason is
 what the first line prints. One whose read fails once it knows the event, such as a call to its own API, returns

@@ -14,6 +14,10 @@ one `<paysignal-checkout>`, for Paddle:
                     return-url="https://your.app/{product}/activate"></paysignal-checkout>
 ```
 
+With Stripe there is no page of yours: Stripe hosts the checkout, and the
+buy button goes there, to the `checkoutUrl` your checkout route returned,
+when it has no `checkout-url`.
+
 It reads `txn_id` (or Paddle's `_ptxn`) from the URL, loads Paddle.js from Paddle's CDN, initialises it with
 `client-token` and opens the overlay. When the payment completes it goes to `return-url` with `?_ptxn=<transaction>`
 appended. If the buyer closes the overlay without paying, the page says "Checkout closed." with a button that opens the

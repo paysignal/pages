@@ -1,14 +1,18 @@
 ---
 title: Admin area pages
-description: "What PaySignal's admin pages check and show: Setup, Reconciliation, Pulse and Send test event, and which Paddle permission each one needs."
+description: "What PaySignal's admin pages check and show: Setup, Reconciliation, Pulse and Send test event, and which Paddle or Stripe permission each one needs."
 sidebar:
     label: Admin pages
-    order: 6
+    order: 7
 ---
 
-Setup, Reconciliation, Pulse and Send test event are the pages of the [admin area](/pages/docs/dotnet/admin/), beside
-Deliveries, which is the delivery log itself. A provider takes part in each by implementing an interface that
-`AddPaddle` registers Paddle's for. The [Paddle setup](/pages/docs/dotnet/paddle/) page lists the permissions they need.
+Setup, Reconciliation, Pulse and Send test event are the pages of the [admin
+area](/pages/docs/dotnet/admin/), beside Deliveries, which is the delivery
+log itself. A provider takes part in each by implementing an interface that
+`AddPaddle` and `AddStripe` register their provider's for. The [Paddle
+setup](/pages/docs/dotnet/paddle/) and [Stripe
+setup](/pages/docs/dotnet/stripe/) pages list the permissions they need.
+Stripe has no Send test event.
 
 ## Setup
 
@@ -32,6 +36,25 @@ The destination that signs with this app's secret is the one its deliveries come
 often has a destination per environment (local, pre), each with its own secret, so another secret is expected on the
 others; it is a problem only when no destination has this app's. Secrets are compared in constant time and never
 returned or shown. A refused or failed call is reported on the page, with the permission it needed.
+
+For Stripe it reads `GET /v1/webhook_endpoints` (Webhook Endpoints: Read),
+and checks:
+
+- `SecretKey` is set, and whether it is a secret or a restricted key, for
+  test mode or live;
+- `WebhookSecret` is set. It can't be compared with the endpoints': Stripe
+  returns an endpoint's signing secret only when the endpoint is made. The
+  page says so, and a wrong secret shows as `Mismatch` rejections in
+  Deliveries;
+- `CheckoutSigningKey` is set;
+- an endpoint points at `{prefix}/webhook/stripe`, matched by path as
+  Paddle's destinations are. When none does, it lists where the account's
+  endpoints do point;
+- for each endpoint that does: it is enabled, it is in the key's mode, it is
+  subscribed to all eight events PaySignal maps (`*` counts as all), and it
+  sends version `2026-11-18.endive` payloads. One made without a version
+  sends the account's default, which is a warning. No endpoint is marked as
+  this app's, since no secret can be compared.
 
 The interface is `IProviderSetupCheck` in `PaySignal.Setup`.
 
@@ -61,8 +84,24 @@ notifications are cut there, events are checked for having been sent only back t
 events are, only the newest 2,000 are checked. Each cut is a warning, and the page then shows the report as incomplete
 rather than all clear.
 
-When more than one destination signs with this app's secret, or none does, reconciliation cannot tell which one is this
-app's and says to fix Setup first. The interface is `IProviderReconciliationCheck` in `PaySignal.Reconciliation`.
+When more than one destination signs with this app's secret, or none does,
+reconciliation cannot tell which one is this app's and says to fix Setup
+first.
+
+For Stripe it reads the events PaySignal maps over the window (`GET
+/v1/events`, Events: Read), and those Stripe failed to deliver
+(`delivery_success=false`), newest first, 1,000 at most. Stripe keeps no
+record of deliveries per endpoint that its API can read, only whether an
+event failed to reach some endpoint on the account. So an event with no
+entry in the log is flagged as never sent to this app, and its words say
+whether Stripe reports a failed delivery of it, or Stripe is still retrying
+it: then the endpoint probably points elsewhere or the app was unreachable;
+if not, the endpoint is probably not subscribed to that event type. Rejected
+and failed deliveries come from the log, as for Paddle. With no endpoint
+pointing at this app's webhook path, it says to fix Setup first.
+
+The interface is `IProviderReconciliationCheck` in
+`PaySignal.Reconciliation`.
 
 ## Pulse
 
@@ -79,10 +118,15 @@ and Reconciliation show times in the reader's own zone, and name it.
 
 ## Send test event
 
-Fires a real, provider-generated event at this app's own destination and waits briefly for the provider's own verdict on
-the delivery: the manual end-to-end check, automated. For Paddle it creates a notification simulation
-(`POST /simulations`, `notification_simulation.write`), runs it (`POST /simulations/{id}/runs`, same permission), and
-polls its result (`GET /simulations/{id}/runs/{id}/events`, `notification_simulation.read`) for up to 10 seconds.
+Fires a real, provider-generated event at this app's own destination and
+waits briefly for the provider's own verdict on the delivery: the manual
+end-to-end check, automated. For Paddle it creates a notification simulation
+(`POST /simulations`, `notification_simulation.write`), runs it (`POST
+/simulations/{id}/runs`, same permission), and polls its result (`GET
+/simulations/{id}/runs/{id}/events`, `notification_simulation.read`) for up
+to 10 seconds. Stripe has no API that sends an endpoint a test event, so the
+page doesn't list it; the Stripe CLI's `stripe trigger` makes real test-mode
+objects instead.
 
 The simulated payload is the provider's own demo data, not this app's, so it usually arrives and is logged as `ignored`
 rather than raising a signal: this proves delivery and verification work, not the business logic behind a real
