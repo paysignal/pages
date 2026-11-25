@@ -42,6 +42,17 @@ keeps a form posted from another site with the buyer's cookies from starting a c
 `CheckoutRequest.ReturnUrl` isn't sent to Paddle, which drops it: the checkout page sends the buyer back to the
 `return-url` it was deployed with.
 
+Stripe needs it: its hosted page sends the buyer there once they have paid,
+with `_ptxn` set to the session's id, so the return page reads the same
+parameter for either provider. Without it, `CreateCheckoutAsync` throws
+`PaySignalException` before calling Stripe. `CancelUrl`, when set, is where
+the page sends a buyer who backs out. The session's mode follows from the
+price: a recurring price makes a subscription, any other a one-time payment,
+for which Stripe always makes a customer, so the portal can open for that
+buyer too. The `CheckoutSession` returned holds the session's id and
+`checkoutUrl`, Stripe's hosted page, which `<paysignal-buy>` follows when it
+has no `checkout-url`.
+
 ## Read the purchase on the return page
 
 The page the buyer lands on can arrive before the webhook, so it reads the transaction with `GetPurchaseAsync`.
@@ -50,6 +61,13 @@ The page the buyer lands on can arrive before the webhook, so it reads the trans
 transaction is still `paid`. Paddle moves it on to `completed`, and sends `transaction.completed`, about a second
 after it is paid, and the buyer can be on that page within that second. The lookup applies the same signature check as
 the webhook.
+
+With Stripe the transaction is the Checkout Session, whose id is the `_ptxn`
+the return page gets. `IsCompleted` is true once the session is `complete`
+and `paid`, or `no_payment_required`. A trial and a 100% coupon complete as
+`paid` with nothing charged. A payment method that settles later, such as a
+US bank account, leaves the session `unpaid` until Stripe reports it paid,
+which can be days later; the webhook's `Purchased` waits for it too.
 
 ## Open the customer portal
 
@@ -65,6 +83,11 @@ app showed them, with its cancel and payment method links there. For none or sev
 page for the subscription, it is the portal's overview of everything the buyer has. The URL is signed in for the buyer
 and short-lived, so send them to it at once rather than keeping it. `<paysignal-portal>` reads it as
 `{ "portalUrl": … }`.
+
+Stripe's portal opens on the customer as a whole, so the subscription ids
+aren't used, and it needs a portal configuration saved in the Dashboard,
+under Settings, Billing, Customer portal. `PortalRequest.ReturnUrl`, when
+set, is the link back to your app from the portal.
 
 The portal's route reads no body, so ASP.NET Core doesn't check its content type. Check it yourself, so it takes only
 JSON as the checkout route does:
@@ -88,5 +111,10 @@ A call the provider refuses throws `PaySignalException`. Its message names the h
 401 or 403 it also says when the key and the host are for different environments (a `pdl_sdbx_` key against the live
 API, or a live key against the sandbox), which Paddle reports as the same refusal as a key without the permission. It
 never repeats the key. A call Paddle doesn't answer within 10 seconds throws `HttpClient`'s `TaskCanceledException`.
+
+From Stripe, the message names the call, whether the key is for test mode or
+live, Stripe's status and its reply, cut at 2 KB and with any key it quotes
+cut short. On a 401 it says the key isn't valid, or has been rolled or
+expired; on a 403, the permission a restricted key lacks for the call.
 
 The calls your app makes to the provider are not logged: your app decides where the exception goes.

@@ -28,5 +28,5 @@ element renders nothing, so a framework that sets it after the first render gets
 | `item` | What is being bought. Posted to `endpoint`, and it comes back to your backend in `Purchased.Item` |
 | `endpoint` | Your app's checkout route |
 | `label` | The button text. `Buy` by default |
-| `checkout-url` | The page where the buyer pays |
+| `checkout-url` | The page where the buyer pays. Left out with Stripe, whose hosted page is the returned `checkoutUrl` |
 | `product` | Passed to the checkout page as `?product=` |

@@ -23,7 +23,7 @@ You register the provider and a handler for each signal you care about, and map 
 ```csharp
 builder.Services
     .AddPaySignal(builder.Configuration)
-    .AddPaddle()
+    .AddPaddle()                    // or .AddStripe()
     .AddHandler<Purchased, GrantAccess>()
     .AddHandler<Ended, RevokeAccess>();
 
@@ -61,12 +61,15 @@ returns null for such a body, and then `IWebhookReceiver.ReceiveAsync`.
 | `PaySignal.Reconciliation` | What a provider's reconciliation check reports, and the interface it implements |
 | `PaySignal.TestEvents` | The interface a provider implements to send a test event |
 | `PaySignal.Paddle` | `PaddleProvider`, the only code that names Paddle |
+| `PaySignal.Stripe` | `StripeProvider`, the only code that names Stripe |
 
 ## Where to go next
 
 - [Checkout and portal routes](/pages/docs/dotnet/routes/): the provider calls, and the two routes the web components post to.
 - [Configuration](/pages/docs/dotnet/configuration/): the settings, the checkout signing key and what is checked at startup.
 - [Paddle setup](/pages/docs/dotnet/paddle/): API key permissions and the notification destination.
+- [Stripe setup](/pages/docs/dotnet/stripe/): key permissions, the webhook
+  endpoint and the customer portal.
 - [Admin area](/pages/docs/dotnet/admin/) and [its pages](/pages/docs/dotnet/admin-pages/): the delivery log, setup check, reconciliation and test events.
 - [Logging](/pages/docs/dotnet/logging/): the lines each delivery leaves.
 - [Signals](/pages/docs/signals/overview/): what your handlers receive, and when each is raised.

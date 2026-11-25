@@ -3,7 +3,7 @@ title: Admin area
 description: "Turn on PaySignal's admin page for your staff: control who can open it, keep the delivery log in DynamoDB and link deliveries to your own records."
 sidebar:
     label: Admin area
-    order: 5
+    order: 6
 ---
 
 An opt-in page for your app's staff at `{prefix}/admin`, mapped by the same `MapPaySignal` call: Pulse (counts),

@@ -13,7 +13,7 @@ cancelling a subscription.
 PaySignal stores nothing by default. It keeps no subscription state and no record of what it has delivered: your app
 records what it wants. The one opt-in exception is the delivery log behind the admin area.
 
-Paddle is the provider PaySignal works with.
+PaySignal works with Paddle and Stripe.
 
 ## Where to go next
 
