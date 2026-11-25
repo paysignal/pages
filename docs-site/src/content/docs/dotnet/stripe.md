@@ -1,6 +1,6 @@
 ---
 title: Stripe setup
-description: "What to set up in Stripe for PaySignal: the restricted key permissions each call needs, the webhook endpoint with its eight events and API version, and the customer portal."
+description: "What to set up in Stripe for PaySignal: the key permissions each call needs, the webhook endpoint with its eight events and API version, and the portal."
 sidebar:
     label: Stripe setup
     order: 5
@@ -18,10 +18,10 @@ Dashboard under Developers, API keys, one for test mode and one for live.
 | Call | Permission |
 |---|---|
 | `CreateCheckoutAsync` | Prices: Read, Checkout Sessions: Write |
-| `GetPurchaseAsync` | Checkout Sessions: Read |
+| `GetPurchaseAsync` | Checkout Sessions: Read, Invoices: Read |
 | `CreatePortalSessionAsync` | Customer portal: Write |
 | `CancelSubscriptionAsync` | Subscriptions: Write |
-| The webhook, for a purchase | Checkout Sessions: Read |
+| The webhook, for a purchase | Checkout Sessions: Read, Invoices: Read |
 | The webhook, for a full refund | Refunds: Read, Checkout Sessions: Read, Invoices: Read |
 | The webhook, for a chargeback or its reversal | Checkout Sessions: Read, Invoices: Read |
 | The admin area's Setup page | Webhook Endpoints: Read |
@@ -79,8 +79,19 @@ subscription ends with `Ended` when the period does.
 
 ## Testing
 
-Stripe test mode can reach your own machine: the Stripe CLI's `stripe listen
---forward-to http://localhost:5000/paysignal/webhook/stripe` forwards real,
+Stripe test mode can reach your own machine. The Stripe CLI forwards real,
 signed test-mode events and prints the `whsec_…` they are signed with, for
-`WebhookSecret`. A test clock moves a subscription on to its renewal, and
-Stripe's test cards make a dispute that is won or lost.
+`WebhookSecret`:
+
+```sh
+stripe listen --latest \
+  --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,customer.subscription.updated,customer.subscription.deleted,charge.refunded,charge.dispute.funds_withdrawn,charge.dispute.funds_reinstated \
+  --forward-to http://localhost:5000/paysignal/webhook/stripe
+```
+
+It forwards events in the account's default API version, or with `--latest`
+the newest; either must be `2026-11-18.endive`, the version PaySignal reads.
+The admin area's Setup can't check it, since `stripe listen` makes no
+endpoint. A test clock moves a subscription on to its renewal. A test card
+makes a dispute, and the evidence text decides whether it is won or lost:
+`winning_evidence` or `losing_evidence`.

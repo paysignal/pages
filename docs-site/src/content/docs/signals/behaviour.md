@@ -1,6 +1,6 @@
 ---
 title: How signals are raised
-description: "When PaySignal raises Purchased, RenewalChanged and Refunded, with Paddle and with Stripe: the signed checkout, what WillRenew means and when a refund counts as given back."
+description: "When PaySignal raises Purchased, RenewalChanged and Refunded, with Paddle and Stripe: the signed checkout, what WillRenew means and when a refund counts."
 sidebar:
     label: How signals are raised
     order: 2
@@ -57,8 +57,11 @@ The adjustment reader decides from the payload's `status`, not the event name.
 | `charge.dispute.funds_reinstated` | `ChargebackReversed` |
 
 A trial and a 100% coupon complete as `paid` with nothing charged, and raise
-`Purchased`. Its `TermEndsAt` is the end of the period the subscription's
-first invoice covered, the trial's for a trial.
+`Purchased`.
+
+For a subscription, `Purchased`'s `TermEndsAt` is the end of the period its
+first invoice covered: the first month, or the trial for a trial. A one-time
+payment has none.
 
 The ids are Stripe's: `TransactionId` is the Checkout Session (`cs_…`) for a
 purchase and for a refund or dispute of it, and the invoice (`in_…`) for a

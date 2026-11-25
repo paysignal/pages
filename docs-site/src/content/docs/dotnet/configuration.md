@@ -45,7 +45,7 @@ With Stripe, `AddStripe()` reads `PaySignal:Stripe`, or the section given to
 key is for test mode: Stripe has one API host for both modes, and the key
 picks.
 
-Two settings are left out above, since their defaults suit most apps:
+Three settings are left out above, since their defaults suit most apps:
 
 | Setting | Default | |
 |---|---|---|
