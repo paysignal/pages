@@ -60,7 +60,7 @@ A trial and a 100% coupon complete as `paid` with nothing charged, and raise
 `Purchased`.
 
 For a subscription, `Purchased`'s `TermEndsAt` is the end of the period its
-first invoice covered: the first month, or the trial for a trial. A one-time
+first invoice covered: the first billing period, or the trial for a trial. A one-time
 payment has none.
 
 The ids are Stripe's: `TransactionId` is the Checkout Session (`cs_…`) for a
