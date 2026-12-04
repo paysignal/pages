@@ -10,8 +10,9 @@ permissions:
   contents: read
 
 jobs:
-  # The home page is static, so the only thing built here is the docs. A pull request builds and
-  # assembles the site to prove it can; only main uploads it.
+  # The home page is static, so what is built here is the docs, and the footer written into the pages
+  # with prod's links (assemble-site.sh). A pull request builds and assembles the site to prove it can;
+  # only main uploads it.
   build:
     name: Build the site
     runs-on: ubuntu-24.04
