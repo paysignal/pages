@@ -25,7 +25,7 @@ seconds. It takes the same properties as the buy button: `body` and `fetcher`.
 <paysignal-admin href="/paysignal/admin" label="PaySignal Admin"></paysignal-admin>
 ```
 
-A link to the [admin area](/pages/docs/dotnet/admin/) of PaySignal for ASP.NET Core, opened in a new tab, for your app's own admin
+A link to the [admin area](/docs/dotnet/admin/) of PaySignal for ASP.NET Core, opened in a new tab, for your app's own admin
 pages. Unlike the other elements it styles itself, from the text colour around it, and calls nothing. `href` defaults to
 `/paysignal/admin`; set it when your app maps PaySignal under another prefix or runs under a path base, which the
 element can't see.

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 PaySignal is a payment layer for apps. The payment provider calls your app's webhook. PaySignal verifies the call,
-turns it into one of seven neutral [signals](/pages/docs/signals/overview/), and calls your handlers. It also makes
+turns it into one of seven neutral [signals](/docs/signals/overview/), and calls your handlers. It also makes
 the four provider calls an app needs: creating a checkout, opening the customer portal, looking up a purchase and
 cancelling a subscription.
 
@@ -17,6 +17,6 @@ PaySignal works with Paddle and Stripe.
 
 ## Where to go next
 
-- [Signals](/pages/docs/signals/overview/): what your handlers receive, and when each signal is raised.
-- [ASP.NET Core](/pages/docs/dotnet/overview/): register the provider and your handlers, and make the provider calls.
-- [UI components](/pages/docs/ui/overview/): the checkout and customer portal buttons for the web.
+- [Signals](/docs/signals/overview/): what your handlers receive, and when each signal is raised.
+- [ASP.NET Core](/docs/dotnet/overview/): register the provider and your handlers, and make the provider calls.
+- [UI components](/docs/ui/overview/): the checkout and customer portal buttons for the web.

@@ -6,7 +6,7 @@ sidebar:
     order: 3
 ---
 
-The checkout page is where the buyer pays, after [the buy button](/pages/docs/ui/buy/). It is a static page of yours with
+The checkout page is where the buyer pays, after [the buy button](/docs/ui/buy/). It is a static page of yours with
 one `<paysignal-checkout>`, for Paddle:
 
 ```html
