@@ -6,7 +6,7 @@ sidebar:
     order: 1
 ---
 
-PaySignal for ASP.NET Core is two NuGet packages, on net8.0 and later. `PaySignal` is everything but the delivery log's
+PaySignal for ASP.NET Core is two NuGet packages, on net10.0 and later. `PaySignal` is everything but the delivery log's
 DynamoDB store. `PaySignal.DynamoDb` adds `UseDynamoDb`, which keeps the delivery log in a DynamoDB table, and is a
 package of its own so an app that keeps no log takes no AWS dependency.
 

@@ -25,7 +25,7 @@ and read each back as the right record with `JsonSerializer.Deserialize<PaymentS
 language reads the same JSON.
 
 - Reading one back needs `signal` first, where it is written, unless your options set
-  `AllowOutOfOrderMetadataProperties` (.NET 9 and later): JSON from another writer may put it elsewhere.
+  `AllowOutOfOrderMetadataProperties`: JSON from another writer may put it elsewhere.
 - Serialised as its own type, `Purchased` say, a signal has no `signal` property, so it can't be read back as a
   `PaymentSignal`.
 - A source-generated `JsonSerializerContext` creates the keys' converter, `VerbatimKeysJsonConverter`, which is public
