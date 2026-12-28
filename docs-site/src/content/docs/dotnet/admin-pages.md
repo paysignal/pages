@@ -7,11 +7,11 @@ sidebar:
 ---
 
 Setup, Reconciliation, Pulse and Send test event are the pages of the [admin
-area](/pages/docs/dotnet/admin/), beside Deliveries, which is the delivery
+area](/docs/dotnet/admin/), beside Deliveries, which is the delivery
 log itself. A provider takes part in each by implementing an interface that
 `AddPaddle` and `AddStripe` register their provider's for. The [Paddle
-setup](/pages/docs/dotnet/paddle/) and [Stripe
-setup](/pages/docs/dotnet/stripe/) pages list the permissions they need.
+setup](/docs/dotnet/paddle/) and [Stripe
+setup](/docs/dotnet/stripe/) pages list the permissions they need.
 Stripe has no Send test event.
 
 ## Setup

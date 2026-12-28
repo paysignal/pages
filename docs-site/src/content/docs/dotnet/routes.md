@@ -37,7 +37,7 @@ keeps a form posted from another site with the buyer's cookies from starting a c
 `application/json`, and a form can't.
 
 `CreateCheckoutAsync` signs the checkout with `CheckoutSigningKey`, and throws `PaySignalException` without it. See
-[Configuration](/pages/docs/dotnet/configuration/) and [how `Purchased` is raised](/pages/docs/signals/behaviour/).
+[Configuration](/docs/dotnet/configuration/) and [how `Purchased` is raised](/docs/signals/behaviour/).
 
 `CheckoutRequest.ReturnUrl` isn't sent to Paddle, which drops it: the checkout page sends the buyer back to the
 `return-url` it was deployed with.

@@ -30,14 +30,14 @@ Dashboard under Developers, API keys, one for test mode and one for live.
 The webhook reads from Stripe because an event leaves out what a signal
 needs: a session's prices, a charge's refund, and which checkout or invoice
 a refunded or disputed payment came from. See [how each Stripe event is
-read](/pages/docs/signals/behaviour/#what-each-stripe-event-raises).
+read](/docs/signals/behaviour/#what-each-stripe-event-raises).
 
 ## Webhook endpoint
 
 Stripe only calls the webhook for events an endpoint is subscribed to. An
 unsubscribed event is never sent, not sent and refused, so nothing in this
 library or its log can catch the gap. The admin area's [Setup and
-Reconciliation pages](/pages/docs/dotnet/admin-pages/) do.
+Reconciliation pages](/docs/dotnet/admin-pages/) do.
 
 Create one endpoint per deployment (Developers, Webhooks), pointed at
 `{prefix}/webhook/stripe`, where `{prefix}` is what your app passed to

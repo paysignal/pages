@@ -95,7 +95,7 @@ transaction's grand total, tax included. A refund Paddle marks `full` raises it 
 Paddle's dashboard takes an amount for a refund and marks it `partial` even when the amount is the whole transaction,
 and the webhook carries neither the transaction's total nor its other refunds. So for an approved refund not marked
 `full`, the webhook reads the transaction from Paddle with its adjustments, which needs `transaction.read` and
-`adjustment.read` (see [Paddle setup](/pages/docs/dotnet/paddle/)). Without `adjustment.read`, Paddle answers 403
+`adjustment.read` (see [Paddle setup](/docs/dotnet/paddle/)). Without `adjustment.read`, Paddle answers 403
 "not authorized to read adjustment".
 
 A refund that leaves part of the payment raises nothing, and its log line says so, naming the refund and the

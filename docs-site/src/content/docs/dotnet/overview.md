@@ -16,7 +16,7 @@ dotnet add package PaySignal.DynamoDb   # only to keep the delivery log in Dynam
 ```
 
 PaySignal stores nothing by default. The app records what it wants, and the library logs ids and codes only. The one
-opt-in exception is the delivery log behind the [admin area](/pages/docs/dotnet/admin/).
+opt-in exception is the delivery log behind the [admin area](/docs/dotnet/admin/).
 
 You register the provider and a handler for each signal you care about, and map one route for the webhook:
 
@@ -65,11 +65,11 @@ returns null for such a body, and then `IWebhookReceiver.ReceiveAsync`.
 
 ## Where to go next
 
-- [Checkout and portal routes](/pages/docs/dotnet/routes/): the provider calls, and the two routes the web components post to.
-- [Configuration](/pages/docs/dotnet/configuration/): the settings, the checkout signing key and what is checked at startup.
-- [Paddle setup](/pages/docs/dotnet/paddle/): API key permissions and the notification destination.
-- [Stripe setup](/pages/docs/dotnet/stripe/): key permissions, the webhook
+- [Checkout and portal routes](/docs/dotnet/routes/): the provider calls, and the two routes the web components post to.
+- [Configuration](/docs/dotnet/configuration/): the settings, the checkout signing key and what is checked at startup.
+- [Paddle setup](/docs/dotnet/paddle/): API key permissions and the notification destination.
+- [Stripe setup](/docs/dotnet/stripe/): key permissions, the webhook
   endpoint and the customer portal.
-- [Admin area](/pages/docs/dotnet/admin/) and [its pages](/pages/docs/dotnet/admin-pages/): the delivery log, setup check, reconciliation and test events.
-- [Logging](/pages/docs/dotnet/logging/): the lines each delivery leaves.
-- [Signals](/pages/docs/signals/overview/): what your handlers receive, and when each is raised.
+- [Admin area](/docs/dotnet/admin/) and [its pages](/docs/dotnet/admin-pages/): the delivery log, setup check, reconciliation and test events.
+- [Logging](/docs/dotnet/logging/): the lines each delivery leaves.
+- [Signals](/docs/signals/overview/): what your handlers receive, and when each is raised.

@@ -41,7 +41,7 @@ With Stripe, `AddStripe()` reads `PaySignal:Stripe`, or the section given to
 ```
 
 `SecretKey` is a secret key, or a restricted key with the permissions
-[Stripe setup](/pages/docs/dotnet/stripe/) lists. A `sk_test_` or `rk_test_`
+[Stripe setup](/docs/dotnet/stripe/) lists. A `sk_test_` or `rk_test_`
 key is for test mode: Stripe has one API host for both modes, and the key
 picks.
 
@@ -72,7 +72,7 @@ endpoint, and the buyer at the button, wait on it.
 
 Calls ask for version `2026-11-18.endive` of Stripe's API
 (`Stripe-Version`), the version the webhook endpoint must send its payloads
-in too (see [Stripe setup](/pages/docs/dotnet/stripe/)), so the account's
+in too (see [Stripe setup](/docs/dotnet/stripe/)), so the account's
 default version can't change what PaySignal reads. A call gives up after 10
 seconds, as Paddle's do.
 
@@ -90,8 +90,8 @@ so change it when no checkout is open.
 ## The webhook secret
 
 `WebhookSecret` is the secret key of the Paddle notification destination, the one behind its copy button. See
-[Paddle setup](/pages/docs/dotnet/paddle/).
+[Paddle setup](/docs/dotnet/paddle/).
 
 With Stripe, it is the webhook endpoint's signing secret, `whsec_…`, which
 Stripe shows when the endpoint is made. See [Stripe
-setup](/pages/docs/dotnet/stripe/).
+setup](/docs/dotnet/stripe/).

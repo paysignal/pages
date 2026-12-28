@@ -17,7 +17,7 @@
 //
 // Usage: node prerender-footer.mjs <site-dir> <site-url>
 //   <site-url> is the address the site's root is served at, with its slash: https://conseal.dev/, or
-//   https://paysignal.github.io/pages/ for a site served under a path.
+//   https://example.github.io/site/ for a site served under a path.
 
 import { promises as fs } from 'node:fs';
 import path from 'node:path';

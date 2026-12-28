@@ -8,9 +8,9 @@ sidebar:
 
 An opt-in page for your app's staff at `{prefix}/admin`, mapped by the same `MapPaySignal` call: Pulse (counts),
 Deliveries (the log), Reconciliation (the provider's account against the log), Setup (the provider's webhook settings,
-live), and Send test event (a live simulated delivery). Each is described on [the admin pages](/pages/docs/dotnet/admin-pages/).
+live), and Send test event (a live simulated delivery). Each is described on [the admin pages](/docs/dotnet/admin-pages/).
 The page is embedded in the package: your app writes no UI, and opens it in a new tab from a link in its own admin,
-such as [`<paysignal-admin>`](/pages/docs/ui/portal/).
+such as [`<paysignal-admin>`](/docs/ui/portal/).
 
 ```csharp
 builder.Services
@@ -62,7 +62,7 @@ One entry per delivery *attempt*, written after the handlers run: a failed attem
 nothing is updated in place. An entry holds the provider, when it arrived, the outcome (`accepted`, `ignored`,
 `rejected`, `unknown-provider` or `handler-failed`), the event's id, type and time, the signal it raised, the payment's
 ids, each handler's outcome, and your app's records the handlers linked. Ids and codes only, as in the
-[log lines](/pages/docs/dotnet/logging/): never the body, a signature, an email or an amount. A handler's failure is
+[log lines](/docs/dotnet/logging/): never the body, a signature, an email or an amount. A handler's failure is
 kept as its exception's type, never its message. A rejected delivery keeps no event id, since its body is unverified and
 is not read.
 
@@ -155,5 +155,5 @@ handler outcomes and no links.
 
 ## Not in the spec
 
-The admin page's JSON API is not in the [OpenAPI description](/pages/docs/api/overview/). It is a contract between
+The admin page's JSON API is not in the [OpenAPI description](/docs/api/overview/). It is a contract between
 `paysignal-dotnet` and `paysignal-ui`, which builds the page, changed in both together.

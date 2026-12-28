@@ -1,5 +1,4 @@
-// The PaySignal docs as a Starlight site, served at paysignal.github.io/pages/docs, beside the home page in
-// ../www. See README.md.
+// The PaySignal docs as a Starlight site, served at paysignal.dev/docs, beside the home page in ../www. See README.md.
 
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
@@ -8,8 +7,8 @@ import starlight from '@astrojs/starlight';
 const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
 
 export default defineConfig({
-    site: 'https://paysignal.github.io',
-    base: '/pages/docs',
+    site: 'https://paysignal.dev',
+    base: '/docs',
     integrations: [
         starlight({
             title: 'PaySignal Docs',

@@ -28,5 +28,5 @@ runs again. Write handlers that set state from the signal and never add to it, a
 timeout, such as an `HttpClient` call that runs out of time, is a failure like any other, and the handlers after it
 still run. Only the request being cancelled, as when the provider hangs up, stops them.
 
-- [How signals are raised](/pages/docs/signals/behaviour/): when `Purchased`, `RenewalChanged` and `Refunded` are raised, and what the provider events map to.
-- [Signals as JSON](/pages/docs/signals/json/): the JSON a signal serialises to, for a dispatcher that queues signals.
+- [How signals are raised](/docs/signals/behaviour/): when `Purchased`, `RenewalChanged` and `Refunded` are raised, and what the provider events map to.
+- [Signals as JSON](/docs/signals/json/): the JSON a signal serialises to, for a dispatcher that queues signals.

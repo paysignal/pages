@@ -36,4 +36,4 @@ what the first line prints. One whose read fails once it knows the event, such a
 exception goes on to the host. An exception the provider throws instead is logged with no event.
 
 The calls your app makes to the provider are not logged: a refusal throws `PaySignalException`, and your app decides
-where that goes. See [Checkout and portal routes](/pages/docs/dotnet/routes/#errors).
+where that goes. See [Checkout and portal routes](/docs/dotnet/routes/#errors).

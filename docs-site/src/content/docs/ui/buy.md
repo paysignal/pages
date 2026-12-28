@@ -16,7 +16,7 @@ On click the element POSTs `{ "item": "pro" }` (plus any fields in the `body` pr
 `application/json`, and expects `{ "transactionId": "…", "checkoutUrl": "…" }`, where `checkoutUrl` may be `null`. That
 is what the backend's create-checkout returns, so the endpoint can answer with it as it is. The element then goes to
 `checkout-url` with `?txn_id=` (and `&product=`), or, with no `checkout-url`, to the returned `checkoutUrl`. The page at
-`checkout-url` is [the checkout element](/pages/docs/ui/checkout/).
+`checkout-url` is [the checkout element](/docs/ui/checkout/).
 
 The `item` attribute wins over an `item` in `body`, since it is what the button says it buys. Until `item` is set the
 element renders nothing, so a framework that sets it after the first render gets its button and nothing else.

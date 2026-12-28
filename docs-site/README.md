@@ -1,6 +1,6 @@
 # PaySignal docs
 
-The docs for PaySignal, built as a static site with [Starlight](https://starlight.astro.build/) and served at https://paysignal.github.io/pages/docs/, beside the home page in `../www`. The pages are written here, in `src/content/docs`.
+The docs for PaySignal, built as a static site with [Starlight](https://starlight.astro.build/) and served at https://paysignal.dev/docs/, beside the home page in `../www`. The pages are written here, in `src/content/docs`.
 
 ## Commands
 
@@ -10,17 +10,17 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Dev server at http://localhost:4321/pages/docs/. Search says it is unavailable in dev |
+| `npm run dev` | Dev server at http://localhost:4321/docs/. Search says it is unavailable in dev |
 | `npm run build` | Builds the static site into `dist/`, with the search index and a sitemap |
-| `npm run preview` | Serves `dist/` at http://localhost:4321/pages/docs/, as it would be deployed |
+| `npm run preview` | Serves `dist/` at http://localhost:4321/docs/, as it would be deployed |
 
-**On paysignal.local.** The Caddyfile in `_local` serves `dist/` at http://paysignal.local/pages/docs, beside the home page. Run `npm run build`, then reload; there is no server to restart.
+**On paysignal.local.** The Caddyfile in `_local` serves `dist/` at http://paysignal.local/docs, beside the home page. Run `npm run build`, then reload; there is no server to restart.
 
 **Search works only after a build.** The index is built with the site, so use `npm run build`, then reload paysignal.local or run `npm run preview`, and press Ctrl+K or click Search.
 
 ## Pages
 
-The pages are markdown in `src/content/docs`, one folder for each part of PaySignal: `start`, `signals`, `dotnet`, `ui` and `api`. A folder is a group in the sidebar, so a new markdown file in one joins it, ordered by its `sidebar.order` or else by its name. A new folder needs a group in `astro.config.mjs`. `index.mdx` is the docs' landing page, reached from the "Docs" label in the header. Links between pages include the base: `/pages/docs/signals/overview/`.
+The pages are markdown in `src/content/docs`, one folder for each part of PaySignal: `start`, `signals`, `dotnet`, `ui` and `api`. A folder is a group in the sidebar, so a new markdown file in one joins it, ordered by its `sidebar.order` or else by its name. A new folder needs a group in `astro.config.mjs`. `index.mdx` is the docs' landing page, reached from the "Docs" label in the header. Links between pages include the base: `/docs/signals/overview/`.
 
 Each page has a `description` of 120 to 160 characters, and a title short enough to stay under 60 with the site's name added.
 ## Other files

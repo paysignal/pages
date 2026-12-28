@@ -32,7 +32,7 @@ is served from. It includes Lit.
 ## Your endpoints
 
 The buy and portal elements call routes of your own app, which check who is asking and call the backend. With
-[PaySignal for ASP.NET Core](/pages/docs/dotnet/routes/) each is a few lines around `IPaySignal`.
+[PaySignal for ASP.NET Core](/docs/dotnet/routes/) each is a few lines around `IPaySignal`.
 
 The checkout endpoint answers `{ "transactionId": "…", "checkoutUrl": "…" }`, where `checkoutUrl` may be `null`. The
 portal endpoint answers `{ "portalUrl": "…" }`. That is what the backend returns, so a route can answer with it as it is,
@@ -43,7 +43,7 @@ form posted from another site with the buyer's cookies can't.
 
 ## Pages
 
-- [Buy button](/pages/docs/ui/buy/): `<paysignal-buy>`, the button on a pricing page.
-- [Checkout page](/pages/docs/ui/checkout/): `<paysignal-checkout>`, the hosted page and its Content-Security-Policy.
-- [Customer portal and admin link](/pages/docs/ui/portal/): `<paysignal-portal>` and `<paysignal-admin>`.
-- [Events, properties and styling](/pages/docs/ui/events/): the events the elements fire, `body`, `fetcher` and the classes to style.
+- [Buy button](/docs/ui/buy/): `<paysignal-buy>`, the button on a pricing page.
+- [Checkout page](/docs/ui/checkout/): `<paysignal-checkout>`, the hosted page and its Content-Security-Policy.
+- [Customer portal and admin link](/docs/ui/portal/): `<paysignal-portal>` and `<paysignal-admin>`.
+- [Events, properties and styling](/docs/ui/events/): the events the elements fire, `body`, `fetcher` and the classes to style.
