@@ -22,7 +22,8 @@ It reads `txn_id` (or Paddle's `_ptxn`) from the URL, loads Paddle.js from Paddl
 `client-token` and opens the overlay. When the payment completes it goes to `return-url` with `?_ptxn=<transaction>`
 appended. If the buyer closes the overlay without paying, the page says "Checkout closed." with a button that opens the
 overlay again, and goes back when there is a page to go back to. A page opened in a new tab, or from a link in Paddle's
-email, has none. `checkout-page/index.html` in the package is a starting point.
+email, has none. [`checkout-page/index.html`](https://github.com/paysignal/paysignal-ui/blob/main/checkout-page/index.html)
+in the paysignal-ui repo is a starting point.
 
 `return-url` is set when the page is deployed and never taken from the query string. It must start with `https://`, and
 `{product}` in it is filled from `?product=` only when that is lowercase letters, digits and hyphens. When no URL can be
