@@ -55,6 +55,36 @@ if [ ! -f "$out/404.html" ]; then
     cp "$docs/404.html" "$out/404.html"
 fi
 
+# The visit counter. The docs load it from their own head (docs-site/astro.config.mjs), and so does the 404 copied
+# from them, and each page of www here, from the same OPENPANEL_CLIENT_ID. A build without it loads no counter. The id
+# goes into HTML, so it is checked first.
+counter=/assets/js/analytics.js
+if [ -n "${OPENPANEL_CLIENT_ID:-}" ]; then
+    if ! [[ "$OPENPANEL_CLIENT_ID" =~ ^[A-Za-z0-9-]+$ ]]; then
+        echo "::error::OPENPANEL_CLIENT_ID has characters other than letters, digits and '-'"
+        exit 1
+    fi
+    while IFS= read -r page; do
+        awk -v tag="<script defer src=\"$counter\" data-client-id=\"$OPENPANEL_CLIENT_ID\"></script>" \
+            '/<\/head>/ { print "    " tag } { print }' "$out/$page" > "$out/$page.new"
+        mv "$out/$page.new" "$out/$page"
+    done < <(cd www && find . -name '*.html')
+    loads=1
+else
+    loads=0
+fi
+if [ ! -f "$out$counter" ]; then
+    echo "::error::www$counter is missing: the pages load the visit counter from it"
+    exit 1
+fi
+# Every page, the docs' included, loads it once when the build has the id, and none does without it
+while IFS= read -r page; do
+    if [ "$(grep -o "src=\"$counter\"" "$page" | wc -l)" -ne "$loads" ]; then
+        echo "::error::$page should load the visit counter $loads time(s): see docs-site/README.md, Counting visits"
+        exit 1
+    fi
+done < <(find "$out" -name '*.html')
+
 # Fail here rather than deploy the wrong thing.
 if [ ! -f "$out/index.html" ]; then
     echo "::error::www/index.html is missing: the site has no home page"
