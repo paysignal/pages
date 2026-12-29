@@ -3,8 +3,10 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// Umami is added only when the build has a website id: the UMAMI_WEBSITE_ID repository variable in CI.
-const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
+// OpenPanel's visit counter is added only when the build has a client id: the OPENPANEL_CLIENT_ID repository variable
+// in CI. The same files go to pre.paysignal.dev and paysignal.dev, so www/assets/js/analytics.js counts visits to
+// paysignal.dev only. The home page loads the same file (.github/assemble-site.sh).
+const openpanelClientId = process.env.OPENPANEL_CLIENT_ID;
 
 export default defineConfig({
     site: 'https://paysignal.dev',
@@ -14,11 +16,15 @@ export default defineConfig({
             title: 'PaySignal Docs',
             description: 'Guides and reference for PaySignal, which verifies payment webhooks, turns them into neutral signals and makes the provider calls an app needs.',
             favicon: '/favicon.ico',
-            head: umamiWebsiteId
+            head: openpanelClientId
                 ? [
                     {
                         tag: 'script',
-                        attrs: { defer: true, src: 'https://cloud.umami.is/script.js', 'data-website-id': umamiWebsiteId },
+                        attrs: {
+                            defer: true,
+                            src: '/assets/js/analytics.js',
+                            'data-client-id': openpanelClientId,
+                        },
                     },
                 ]
                 : [],
