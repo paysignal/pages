@@ -23,9 +23,19 @@ Run from this folder, in PowerShell or any shell. The first time, install the de
 The pages are markdown in `src/content/docs`, one folder for each part of PaySignal: `start`, `signals`, `dotnet`, `ui` and `api`. A folder is a group in the sidebar, so a new markdown file in one joins it, ordered by its `sidebar.order` or else by its name. A new folder needs a group in `astro.config.mjs`. `index.mdx` is the docs' landing page, reached from the "Docs" label in the header. Links between pages include the base: `/docs/signals/overview/`.
 
 Each page has a `description` of 120 to 160 characters, and a title short enough to stay under 60 with the site's name added.
+
 ## Counting visits
 
-Visits are counted with OpenPanel, on the docs and on the home page. The counter is added only when the build has `OPENPANEL_CLIENT_ID` set, from the repository variable of that name, which holds the client id of the OpenPanel project. The docs load `www/assets/js/analytics.js` from their head (`astro.config.mjs`), and `.github/assemble-site.sh` adds the same tag to each page of `www`, then checks that every page of the site loads it once, or none does when the build has no id. The file counts page views and clicks on links that leave the site, and only when the page is served from paysignal.dev: pre.paysignal.dev and localhost load nothing from OpenPanel and send nothing.
+Visits are counted with OpenPanel, on the docs and on the home page. The
+counter is added only when the build has `OPENPANEL_CLIENT_ID` set, from the
+repository variable of that name, which holds the client id of the OpenPanel
+project. The docs load `www/assets/js/analytics.js` from their head
+(`astro.config.mjs`), and `.github/assemble-site.sh` adds the same tag to
+each page of `www`, then checks that every page of the site loads it once,
+or none does when the build has no id. The file counts page views and clicks
+on links that leave the site, and only when the page is served from
+paysignal.dev: pre.paysignal.dev and localhost load nothing from OpenPanel
+and send nothing.
 
 ## Other files
 
