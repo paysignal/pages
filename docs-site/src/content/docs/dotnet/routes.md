@@ -58,8 +58,9 @@ has no `checkout-url`.
 `CheckoutRequest.DiscountId` applies one of the provider's discounts to the
 checkout: a Paddle discount (`dsc_…`), sent as the transaction's
 `discount_id`, or a Stripe coupon, sent as the session's coupon.
-`Purchased.DiscountId` names the discount the payment had: the one you
-passed, or one the buyer entered on Paddle's checkout. An app that sells
+`Purchased.DiscountId` names the discount the payment had, or is null when
+it had none: the one you passed, or one the buyer entered on Paddle's
+checkout. An app that sells
 the same price again at the same terms, such as a renewal at the price first
 paid, keeps the price and discount ids from `Purchased` and passes both to
 that checkout:
@@ -74,8 +75,9 @@ The discount isn't signed: it only lowers what the buyer pays, and
 `Purchased.DiscountId` says which one the payment had. Like the price, it
 comes from your own records, never from the request. The provider refuses a
 discount that is archived, expired or used up, and a price that is archived,
-and `CreateCheckoutAsync` then throws `PaySignalException`. So a price or a
-discount you sell again this way stays active.
+and `CreateCheckoutAsync` then throws `PaySignalException`. So keep a price
+you sell again this way unarchived, and its discount unarchived, with no
+expiry date or usage limit it can reach.
 
 ## Read the purchase on the return page
 
