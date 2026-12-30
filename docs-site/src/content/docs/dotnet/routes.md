@@ -78,7 +78,11 @@ expired or used up, and `CreateCheckoutAsync` then throws
 `PaySignalException`. So keep a price you sell again this way unarchived, and
 keep its discount: don't archive or delete it, and leave it no end date or
 limit it can reach (Paddle's `expires_at` and `usage_limit`, Stripe's
-`redeem_by` and `max_redemptions`).
+`redeem_by` and `max_redemptions`). On a recurring price, the discount has
+to apply to every billing period too (Paddle's `recur` with no
+`maximum_recurring_intervals`, a Stripe coupon with `duration` `forever`):
+one that applied to the first period only would apply again to the new
+checkout's first period.
 
 ## Read the purchase on the return page
 
