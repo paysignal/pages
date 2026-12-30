@@ -19,9 +19,10 @@ ever see these:
 | `ChargedBack` | A payment was charged back |
 | `ChargebackReversed` | A chargeback was reversed |
 
-Only `Purchased` carries the subject and item your app sent with the checkout, and `PriceIds`, what the payment bought.
-The others identify the payment by `Refs` (the transaction, subscription and customer ids), and your app looks up its
-own records.
+Only `Purchased` carries the subject and item your app sent with the
+checkout, `PriceIds`, what the payment bought, and `DiscountId`, the discount
+it had. The others identify the payment by `Refs` (the transaction,
+subscription and customer ids), and your app looks up its own records.
 
 A handler that throws makes the webhook answer non-2xx, so the provider sends it again and every handler for that event
 runs again. Write handlers that set state from the signal and never add to it, and queue slow work. A handler's own

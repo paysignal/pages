@@ -53,6 +53,30 @@ buyer too. The `CheckoutSession` returned holds the session's id and
 `checkoutUrl`, Stripe's hosted page, which `<paysignal-buy>` follows when it
 has no `checkout-url`.
 
+### Apply a discount
+
+`CheckoutRequest.DiscountId` applies one of the provider's discounts to the
+checkout: a Paddle discount (`dsc_…`), sent as the transaction's
+`discount_id`, or a Stripe coupon, sent as the session's coupon.
+`Purchased.DiscountId` names the discount the payment had: the one you
+passed, or one the buyer entered on Paddle's checkout. An app that sells
+the same price again at the same terms, such as a renewal at the price first
+paid, keeps the price and discount ids from `Purchased` and passes both to
+that checkout:
+
+```csharp
+// The ids this license was bought with, kept from Purchased.PriceIds and Purchased.DiscountId.
+var session = await paySignal.CreateCheckoutAsync(
+    new CheckoutRequest(license.PriceId, userId, "pro", DiscountId: license.DiscountId), cancellationToken: ct);
+```
+
+The discount isn't signed: it only lowers what the buyer pays, and
+`Purchased.DiscountId` says which one the payment had. Like the price, it
+comes from your own records, never from the request. The provider refuses a
+discount that is archived, expired or used up, and a price that is archived,
+and `CreateCheckoutAsync` then throws `PaySignalException`. So a price or a
+discount you sell again this way stays active.
+
 ## Read the purchase on the return page
 
 The page the buyer lands on can arrive before the webhook, so it reads the transaction with `GetPurchaseAsync`.
