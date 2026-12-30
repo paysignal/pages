@@ -53,6 +53,37 @@ buyer too. The `CheckoutSession` returned holds the session's id and
 `checkoutUrl`, Stripe's hosted page, which `<paysignal-buy>` follows when it
 has no `checkout-url`.
 
+### Apply a discount
+
+`CheckoutRequest.DiscountId` applies one of the provider's discounts to the
+checkout: a Paddle discount (`dsc_…`), sent as the transaction's
+`discount_id`, or a Stripe coupon, sent as the session's coupon.
+`Purchased.DiscountId` names the discount the payment had, the one you
+passed or one the buyer entered on Paddle's checkout, or is null when it had
+none. An app that sells the same price again at the same terms, such as a
+renewal at the price first paid, keeps the price and discount ids from
+`Purchased` and passes both to that checkout:
+
+```csharp
+// The ids this license was bought with, kept from Purchased.PriceIds and Purchased.DiscountId.
+var session = await paySignal.CreateCheckoutAsync(
+    new CheckoutRequest(license.PriceId, userId, "pro", DiscountId: license.DiscountId), cancellationToken: ct);
+```
+
+The discount isn't signed: it only lowers what the buyer pays, and
+`Purchased.DiscountId` says which one the payment had. Like the price, it
+comes from your own records, never from the request. The provider refuses an
+archived price, and a discount that is archived (Paddle), deleted (Stripe),
+expired or used up, and `CreateCheckoutAsync` then throws
+`PaySignalException`. So keep a price you sell again this way unarchived, and
+keep its discount: don't archive or delete it, and leave it no end date or
+limit it can reach (Paddle's `expires_at` and `usage_limit`, Stripe's
+`redeem_by` and `max_redemptions`). On a recurring price, the discount has
+to apply to every billing period too (Paddle's `recur` with no
+`maximum_recurring_intervals`, a Stripe coupon with `duration` `forever`):
+one that applied to the first period only would apply again to the new
+checkout's first period.
+
 ## Read the purchase on the return page
 
 The page the buyer lands on can arrive before the webhook, so it reads the transaction with `GetPurchaseAsync`.

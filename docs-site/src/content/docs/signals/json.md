@@ -8,8 +8,9 @@ sidebar:
 
 Serialised as a `PaymentSignal`, a signal is the `Signal` of the OpenAPI description: a `signal` property naming its
 kind, written first, then its fields under the spec's names. These are `provider`, `refs`, `eventId`, `occurredAt`, and
-`subject`, `item`, `appData`, `priceIds`, `termEndsAt`, `periodEndsAt` or `willRenew` for the signals that have them.
-The names are the same whatever naming policy your JSON options set.
+`subject`, `item`, `appData`, `priceIds`, `discountId`, `termEndsAt`,
+`periodEndsAt` or `willRenew` for the signals that have them. The names are
+the same whatever naming policy your JSON options set.
 
 ```json
 { "signal": "Renewed", "provider": "paddle", "periodEndsAt": "2027-11-05T22:58:46.721Z",
